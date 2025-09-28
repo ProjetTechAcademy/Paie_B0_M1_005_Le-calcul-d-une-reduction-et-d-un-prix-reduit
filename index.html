@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M1_005_Le calcul d'une réduction et d'un prix réduit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Bleu nuit */
+            color: #F3EFEA; /* Crème */
+        }
+        .infographic-card {
+            background-color: #1E293B; /* Bleu foncé */
+            border: 1px solid #334155;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: #334155;
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .rule-box {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-red { border-color: #ef4444; }
+        .text-red { color: #ef4444; }
+        .border-yellow { border-color: #eab308; }
+        .text-yellow { color: #eab308; }
+        .formula {
+            font-family: monospace;
+            background-color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: #E2E8F0;
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: #1E293B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .feedback-correct { color: #22c55e; }
+        .feedback-incorrect { color: #ef4444; }
+        .action-button {
+            background-color: #ef4444;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #f87171;
+        }
+        .sim-input {
+             width: 100%;
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.5rem;
+             text-align: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Le Calcul d'une Réduction et d'un Prix Réduit</h1>
+            <p class="text-lg text-slate-400 mt-2">Maîtrisez les calculs de baisses et de soldes</p>
+        </header>
+
+        <div class="space-y-6">
+
+             <!-- Section 0: Introduction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">💡</div>
+                        <h2 class="text-xl font-semibold text-slate-300">Synthèse et Objectifs</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <p class="text-slate-300 pt-4">Les réductions, soldes, et remises sont omniprésentes. Cette infographie vous donne les outils interactifs pour calculer un prix final, retrouver une valeur d'origine ou déterminer un taux de réduction. Explorez les deux méthodes principales, le coefficient multiplicateur et le tableau de proportionnalité, pour devenir incollable sur le sujet.</p>
+                </div>
+            </div>
+
+            <!-- Section 1: Calculs avec le Coefficient Multiplicateur -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">✖️</div>
+                        <h2 class="text-xl font-semibold text-red-400">Méthode 1 : Le Coefficient Multiplicateur</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #ef4444;" onclick="showPanel(event, 'cm-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'cm-quiz')">Quiz</button>
+                    </div>
+
+                    <div id="cm-rules" class="tab-panel active">
+                        <p class="text-slate-300">Le coefficient multiplicateur (CM) est l'outil le plus rapide pour les calculs de baisse.</p>
+                        <div class="rule-box border-red">
+                            <h3 class="rule-title text-red-300">Trouver le Prix Réduit (Vf)</h3>
+                            <p class="text-slate-300"><span class="formula">Vf = Vi * (1 - t/100)</span>, où <span class="formula">Vi</span> est la valeur initiale et <span class="formula">t</span> le taux en %.</p>
+                        </div>
+                        <div class="rule-box border-red">
+                            <h3 class="rule-title text-red-300">Retrouver le Prix Initial (Vi)</h3>
+                            <p class="text-slate-300"><span class="formula">Vi = Vf / (1 - t/100)</span></p>
+                        </div>
+                         <div class="rule-box border-red">
+                            <h3 class="rule-title text-red-300">Retrouver le Taux (t)</h3>
+                            <p class="text-slate-300"><span class="formula">t = (1 - (Vf / Vi)) * 100</span></p>
+                        </div>
+                    </div>
+                    
+                    <div id="cm-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur de Réduction Universel</h3>
+                        <div class="rule-box border-red">
+                            <p class="text-sm text-slate-400 mb-2">Remplissez deux des trois champs et cliquez sur "Calculer" pour trouver la valeur manquante.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div><label>Valeur Initiale (€)</label><input type="number" id="cm-vi" class="sim-input" placeholder="Ex: 42000"></div>
+                                <div><label>Taux de réduction (%)</label><input type="number" id="cm-t" class="sim-input" placeholder="Ex: 12"></div>
+                                <div><label>Valeur Finale (€)</label><input type="number" id="cm-vf" class="sim-input" placeholder="Ex: 36960"></div>
+                            </div>
+                             <div class="mt-4 flex justify-center space-x-2">
+                                <button class="action-button" onclick="calculateMissingCmValue()">Calculer</button>
+                                <button class="action-button bg-slate-500 hover:bg-slate-600" onclick="resetCmSimulator()">Effacer</button>
+                             </div>
+                        </div>
+                    </div>
+
+                    <div id="cm-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Une masse salariale de 56 900€ diminue de 5%. Quelle est la nouvelle masse salariale ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-cm" value="a"> 54 055€</label>
+                                <label><input type="radio" name="q1-cm" value="b"> 59 745€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Un article coûte 529,92€ après une baisse de 4%. Quel était son prix avant ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-cm" value="a"> 510€</label>
+                                <label><input type="radio" name="q2-cm" value="b"> 552€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Un prix passe de 78,99€ à 70,30€. Quel est le taux de réduction (arrondi) ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-cm" value="a"> 11%</label>
+                                <label><input type="radio" name="q3-cm" value="b"> 12.3%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-cm', 'answer': 'a'},{'name': 'q2-cm', 'answer': 'b'},{'name': 'q3-cm', 'answer': 'a'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Calculs avec Tableau -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                         <div class="text-3xl">🔢</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Méthode 2 : Le Tableau de Proportionnalité</h2>
+                    </div>
+                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #eab308;" onclick="showPanel(event, 'tbl-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'tbl-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'tbl-quiz')">Quiz</button>
+                    </div>
+                    
+                    <div id="tbl-rules" class="tab-panel active">
+                         <p class="text-slate-300">Le tableau de proportionnalité est une méthode très visuelle qui fonctionne pour tous les cas de figure grâce au produit en croix.</p>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Structure du Tableau</h3>
+                            <p class="text-slate-300">On part toujours de ce modèle. La valeur initiale correspond à 100%. La valeur finale (%) est <span class="formula">100 - t</span>.</p>
+                            <table class="w-full text-center mt-2 border border-slate-600">
+                                <thead><tr class="bg-slate-700"><th class="p-2 border-r border-slate-600"></th><th class="p-2 border-r border-slate-600">Valeur Initiale</th><th class="p-2 border-r border-slate-600">Baisse</th><th class="p-2">Valeur Finale</th></tr></thead>
+                                <tbody>
+                                    <tr class="border-t border-slate-600"><td class="p-2 border-r border-slate-600 font-bold">Valeurs (€)</td><td class="p-2 border-r border-slate-600">Vi</td><td class="p-2 border-r border-slate-600">Montant</td><td class="p-2">Vf</td></tr>
+                                    <tr class="border-t border-slate-600"><td class="p-2 border-r border-slate-600 font-bold">Pourcentages (%)</td><td class="p-2 border-r border-slate-600">100</td><td class="p-2 border-r border-slate-600">t</td><td class="p-2">100 - t</td></tr>
+                                </tbody>
+                           </table>
+                        </div>
+                    </div>
+                    <div id="tbl-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Simulateur de Tableau</h3>
+                        <div class="rule-box border-yellow">
+                           <p class="text-sm text-slate-400 mb-2">Entrez les valeurs que vous connaissez (laissez les autres vides) puis calculez.</p>
+                           <table class="w-full text-center mt-2">
+                                <thead><tr class="bg-slate-800"><th class="p-2"></th><th class="p-2">Valeur Initiale</th><th class="p-2">Baisse</th><th class="p-2">Valeur Finale</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="p-2 font-bold">Valeurs (€)</td><td class="p-1"><input type="number" id="tbl-vi" class="sim-input" placeholder="?"></td><td class="p-1"><input type="number" id="tbl-baisse" class="sim-input" placeholder="?"></td><td class="p-1"><input type="number" id="tbl-vf" class="sim-input" placeholder="?"></td></tr>
+                                    <tr><td class="p-2 font-bold">(%)</td><td class="p-1"><input type="number" class="sim-input bg-slate-600" value="100" disabled></td><td class="p-1"><input type="number" id="tbl-t" class="sim-input" placeholder="?"></td><td class="p-1"><input type="number" id="tbl-pf" class="sim-input" placeholder="?"></td></tr>
+                                </tbody>
+                           </table>
+                           <div class="mt-4 flex justify-center space-x-2">
+                               <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="calculateTable()">Résoudre</button>
+                               <button class="action-button bg-slate-500 hover:bg-slate-600" onclick="resetTable()">Effacer</button>
+                           </div>
+                        </div>
+                    </div>
+                    <div id="tbl-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Des revenus de 2480€ diminuent de 5%. Quels sont les nouveaux revenus ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-tbl" value="a"> 124€</label>
+                                <label><input type="radio" name="q1-tbl" value="b"> 2356€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Le bénéfice d'une entreprise est 15 000€ après une baisse de 25%. Quel était le bénéfice initial ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-tbl" value="a"> 20 000€</label>
+                                <label><input type="radio" name="q2-tbl" value="b"> 18 750€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Un prix passe de 205€ à 189€. Quel est le taux de réduction (arrondi) ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-tbl" value="a"> 7.8%</label>
+                                <label><input type="radio" name="q3-tbl" value="b"> 92.2%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="checkQuiz(this, [{'name': 'q1-tbl', 'answer': 'b'},{'name': 'q2-tbl', 'answer': 'a'},{'name': 'q3-tbl', 'answer': 'a'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = '#334155';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'cm': '#ef4444', 'tbl': '#eab308'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        // --- CM Simulator ---
+        function calculateMissingCmValue() {
+            let vi = parseFloat(document.getElementById('cm-vi').value);
+            let t = parseFloat(document.getElementById('cm-t').value);
+            let vf = parseFloat(document.getElementById('cm-vf').value);
+
+            if (!isNaN(vi) && !isNaN(t)) {
+                vf = vi * (1 - t / 100);
+                document.getElementById('cm-vf').value = vf.toFixed(2);
+            } else if (!isNaN(vf) && !isNaN(t)) {
+                vi = vf / (1 - t / 100);
+                document.getElementById('cm-vi').value = vi.toFixed(2);
+            } else if (!isNaN(vi) && !isNaN(vf) && vi !== 0) {
+                t = (1 - (vf / vi)) * 100;
+                document.getElementById('cm-t').value = t.toFixed(2);
+            }
+        }
+        function resetCmSimulator() {
+            document.getElementById('cm-vi').value = '';
+            document.getElementById('cm-t').value = '';
+            document.getElementById('cm-vf').value = '';
+        }
+
+        // --- Table Simulator ---
+        function calculateTable() {
+            const vi = document.getElementById('tbl-vi');
+            const baisse = document.getElementById('tbl-baisse');
+            const vf = document.getElementById('tbl-vf');
+            const t = document.getElementById('tbl-t');
+            const pf = document.getElementById('tbl-pf');
+
+            // Logic to solve based on what is provided
+            if (t.value) {
+                pf.value = 100 - parseFloat(t.value);
+            } else if (pf.value) {
+                t.value = 100 - parseFloat(pf.value);
+            }
+
+            if (vi.value && t.value) { // Calculate all from Vi and t
+                const p_t = parseFloat(t.value);
+                const p_vi = parseFloat(vi.value);
+                baisse.value = (p_vi * p_t / 100).toFixed(2);
+                vf.value = (p_vi * (100 - p_t) / 100).toFixed(2);
+            } else if (vf.value && t.value) { // Calculate all from Vf and t
+                const p_t = parseFloat(t.value);
+                const p_vf = parseFloat(vf.value);
+                const p_pf = 100 - p_t;
+                vi.value = (p_vf * 100 / p_pf).toFixed(2);
+                baisse.value = (parseFloat(vi.value) * p_t / 100).toFixed(2);
+            } else if (vi.value && vf.value) { // Calculate percentages
+                const p_vi = parseFloat(vi.value);
+                const p_vf = parseFloat(vf.value);
+                const p_baisse = p_vi - p_vf;
+                baisse.value = p_baisse.toFixed(2);
+                pf.value = (p_vf * 100 / p_vi).toFixed(2);
+                t.value = (100 - parseFloat(pf.value)).toFixed(2);
+            }
+        }
+        function resetTable() {
+            ['tbl-vi', 'tbl-baisse', 'tbl-vf', 'tbl-t', 'tbl-pf'].forEach(id => {
+                 document.getElementById(id).value = '';
+            });
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Essayez encore !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
